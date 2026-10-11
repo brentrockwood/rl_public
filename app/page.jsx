@@ -1,33 +1,4 @@
-import LogoMark from "../components/LogoMark";
-import ThemeToggle from "../components/ThemeToggle";
-
-function Header() {
-  return (
-    <header className="site-header home-header">
-      <a className="brand" href="#top" aria-label="Rockwood Lab, home">
-        <LogoMark />
-        <span>Rockwood<br />Lab</span>
-      </a>
-      <nav aria-label="Primary navigation">
-        <a href="#research">Research</a>
-        <a href="#practice">Practice</a>
-        <a href="#about">About</a>
-        <a href="/schedule/">Schedule</a>
-      </nav>
-      <ThemeToggle />
-    </header>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="home-footer">
-      <span>Rockwood Lab</span>
-      <span>Georgia, USA</span>
-      <span>© 2026</span>
-    </footer>
-  );
-}
+import { Header, Footer } from "../components/SiteShell";
 
 export default function Home() {
   return (
