@@ -36,11 +36,15 @@ export default function ThemeToggle() {
     window.localStorage.setItem(THEME_KEY, nextTheme);
   };
 
+  return <ThemeButton theme={theme} onClick={handleToggle} />;
+}
+
+export function ThemeButton({ theme, onClick }) {
   return (
     <button
       type="button"
       className="theme-toggle"
-      onClick={handleToggle}
+      onClick={onClick}
       aria-pressed={theme === "dark"}
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
     >

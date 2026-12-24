@@ -3,12 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/build-brand.mjs && next dev",
+    "build": "node scripts/build-brand.mjs && next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node scripts/content-check.mjs",
-    "postinstall": "next build"
+    "test": "node scripts/content-check.mjs && node --test tests/shared-brand.test.mjs",
+    "postinstall": "npm run build"
   },
   "dependencies": {
     "next": "16.5.3",
