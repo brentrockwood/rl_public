@@ -1,0 +1,13 @@
+# Security fixes only: the limit of 0 turns off routine version updates.
+# Dependabot alerts and security updates are switched on in the repository settings.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
