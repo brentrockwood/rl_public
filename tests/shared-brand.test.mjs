@@ -8,17 +8,17 @@ import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
-const normalize = (svg) => svg.replace(/<path\b([^>]*?)\s*\/>/g, "<path$1></path>").replace(/>\s+</g, "><").trim();
+const normalize = (svg) => svg.replace(/<(path|rect)\b([^>]*?)\s*\/>/g, "<$1$2></$1>").replace(/>\s+</g, "><").trim();
 
 test("landing build consumes canonical tokens and preserves inline SVG geometry and accessibility", async () => {
   const svg = await read("../brand/rl.svg");
   assert.equal(await read("app/brand-tokens.css"), await read("../brand/tokens.css"));
   assert.match(await read("app/globals.css"), /^@import "\.\/brand-tokens.css";/);
   const component = await read("components/LogoMark.jsx");
-  assert.ok(component.includes(svg.trim().replaceAll("fill-rule=", "fillRule=")));
+  assert.ok(component.includes(svg.trim().replaceAll("fill-rule=", "fillRule=").replaceAll("shape-rendering=", "shapeRendering=")));
   assert.ok(!component.includes("use client"));
   for (const [page, count] of [["out/index.html", 1], ["out/schedule/index.html", 2]]) {
-    const marks = [...(await read(page)).matchAll(/<svg\b[^>]*viewBox="0 0 256 256"[^>]*>[\s\S]*?<\/svg>/g)];
+    const marks = [...(await read(page)).matchAll(/<svg\b[^>]*viewBox="0 0 6 4"[^>]*>[\s\S]*?<\/svg>/g)];
     assert.equal(marks.length, count);
     for (const [mark] of marks) assert.equal(normalize(mark), normalize(svg));
   }
