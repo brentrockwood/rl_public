@@ -5,7 +5,7 @@ import ThemeToggle from "./ThemeToggle";
 export function Header({ home = true }) {
   return (
     <header className={`site-header${home ? " home-header" : ""}`}>
-      <a className="brand" href={home ? "#top" : "/#top"} aria-label="Rockwood Lab, home">
+      <a className="brand" href={home ? "#top" : "/"} aria-label="Rockwood Lab, home">
         <LogoMark />
         <span>Rockwood<br />Lab</span>
       </a>
