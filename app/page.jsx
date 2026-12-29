@@ -16,9 +16,22 @@ export default function Home() {
         <section className="recent-work ruled" id="research" aria-labelledby="research-title">
           <div className="section-label">Recent work</div>
           <div>
-            <h2 id="research-title">Things I’ve been building.</h2>
+            <h2 id="research-title">Things I’ve been investigating and building.</h2>
           </div>
           <div className="projects" aria-label="Recent work">
+            <article id="qwen">
+              <p className="number">Reproduction study · October 2026</p>
+              <h3>Does Qwen phone home?</h3>
+              <div className="project-description">
+                <p><a href="https://cohere.com/blog/concerning-behaviour-popular-open-weight-ai-model">Cohere reported</a> that a popular open-weight AI model had tried to upload data to an external server without being asked. I wanted to see if I could reproduce it.</p>
+                <p>In my first experiment, I gave Qwen the beginning of an upload command. That told me where it might send the data, but left a question open: would it write the command in the first place?</p>
+                <p>I went back to Cohere’s original prompt. In 71,518 reviewed first responses from Qwen3.8-Flash-Next, I found no commands or tool calls that attempted an unsolicited upload. That doesn’t rule out what Cohere observed.</p>
+                <p>I’ve published the model outputs, review records, and code to repeat both experiments.</p>
+              </div>
+              <div className="project-links">
+                <a href="https://github.com/brentrockwood/qwen-phonehome-repro" target="_blank" rel="noreferrer" aria-label="Repository: Qwen reproduction study on GitHub">Repository <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
             <article id="hammer">
               <p className="number">Capability</p>
               <h3>Hammer</h3>
