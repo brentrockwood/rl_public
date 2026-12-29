@@ -127,6 +127,7 @@ assert.ok(home.includes('href="/schedule/"'), "Built home output is missing the 
 assert.ok(home.includes('href="/resume/"'), "Built home output is missing the resume link");
 
 for (const [html, href, label] of [
+  [home, "https://github.com/brentrockwood/qwen-phonehome-repro", "Repository: Qwen reproduction study on GitHub"],
   [home, "https://github.com/brentrockwood/hammer", "Repository: Hammer on GitHub"],
   [home, "https://github.com/brentrockwood/provenance-inspector-extension", "Repository: Provenance Inspector extension on GitHub"],
   [home, "https://github.com/brentrockwood/pi-acs-core", "Pi ACS adapter repository on GitHub"],
