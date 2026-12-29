@@ -10,7 +10,7 @@ for (const phrase of [
   "AI safety, workflow automation, and infrastructure design.",
   "Pursuing",
   "unreasonable effectiveness.",
-  "Things I’ve been building.",
+  "Things I’ve been investigating and building.",
   "Provenance Inspector",
   "ACS adapters",
   "Capability",
@@ -31,7 +31,7 @@ for (const phrase of ["Kevin Lim", "Success Stories", "#process", "Privacy Polic
   assert.ok(!content.includes(phrase), `Found removed or unsupported content: ${phrase}`);
 }
 
-for (const id of ["hammer", "provenance-inspector", "acs-adapters"]) {
+for (const id of ["qwen", "hammer", "provenance-inspector", "acs-adapters"]) {
   assert.match(content, new RegExp(`<article id="${id}">`), `Missing project ID: ${id}`);
 }
 
@@ -120,13 +120,14 @@ assert.ok(resume.includes('href="https://rockwoodlab.com/"'), "Resume output is 
 for (const [html, label] of [[home, "home"], [schedule, "schedule"]]) {
   for (const id of ["main"]) assert.ok(html.includes(`id="${id}"`), `${label} output is missing #${id}`);
 }
-for (const id of ["hammer", "provenance-inspector", "acs-adapters"]) {
+for (const id of ["qwen", "hammer", "provenance-inspector", "acs-adapters"]) {
   assert.ok(home.includes(`id="${id}"`), `Built home output is missing #${id}`);
 }
 assert.ok(home.includes('href="/schedule/"'), "Built home output is missing the schedule link");
 assert.ok(home.includes('href="/resume/"'), "Built home output is missing the resume link");
 
 for (const [html, href, label] of [
+  [home, "https://github.com/brentrockwood/qwen-phonehome-repro", "Repository: Qwen reproduction study on GitHub"],
   [home, "https://github.com/brentrockwood/hammer", "Repository: Hammer on GitHub"],
   [home, "https://github.com/brentrockwood/provenance-inspector-extension", "Repository: Provenance Inspector extension on GitHub"],
   [home, "https://github.com/brentrockwood/pi-acs-core", "Pi ACS adapter repository on GitHub"],

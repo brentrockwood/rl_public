@@ -50,11 +50,11 @@ test("generation is deterministic, cwd-independent, and requires the brand sourc
   }
 });
 
-// Recorded before extracting the homepage shell; content must remain byte-identical.
+// Homepage snapshot including the Qwen reproduction study.
 test("shell extraction preserves homepage content, links and accessible theme control", async () => {
   const home = await read("out/index.html");
   const main = home.match(/<main\b[\s\S]*?<\/main>/)[0];
-  assert.equal(createHash("sha256").update(main).digest("hex"), "5c8c9cc3414afd7c32742dc6971886e343ef217a036fca77a85feaa723f1419e");
+  assert.equal(createHash("sha256").update(main).digest("hex"), "ee203759ae225054daa3ab1dec9b6f8d35a8193b436f3ff29300c8eed5d7fc48");
   const header = home.match(/<header\b[\s\S]*?<\/header>/)[0];
   assert.match(header, /class="site-header home-header"/);
   assert.ok(header.includes('href="#top"'));

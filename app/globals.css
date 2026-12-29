@@ -67,3 +67,9 @@ footer { display:flex; justify-content:space-between; padding:15px 42px; font-si
   .booking-panel { padding:52px 20px 64px; }
   .booking-mark { width:72px; height:48px; margin-bottom:48px; }
 }
+
+#qwen { grid-column:1 / -1; padding-bottom:12px; }
+#qwen h3 { margin:26px 0 16px; font-size:clamp(26px, 3vw, 40px); }
+#qwen .project-description { max-width:66ch; font-size:clamp(18px, 1.5vw, 21px); }
+#qwen .project-description p + p { margin-top:.75em; }
+#qwen .project-links { margin-top:0; flex-wrap:wrap; }
